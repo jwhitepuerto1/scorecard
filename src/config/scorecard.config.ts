@@ -220,7 +220,7 @@ export const SCORECARD_CONFIG = {
   },
   mautic: {
     endpoint: import.meta.env.VITE_MAUTIC_URL || 'https://mautic-lmqt7-u58165.vm.elestio.app/form/submit',
-    formId: import.meta.env.VITE_MAUTIC_FORM_ID || '4',
+    formId: import.meta.env.VITE_MAUTIC_FORM_ID || '2',
     formName: 'cre_raise_stall_scorecard',
   },
   scoring: {
