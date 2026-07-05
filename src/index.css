@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --color-cc-bg: #FAF9F7;
+  --color-cc-navy: #1B2A4A;
+  --color-cc-charcoal: #3D3D3D;
+  --color-cc-gold: #AC8D59;
+  --color-cc-silver: #8C8C8C;
+  --color-cc-success: #2E7D5E;
+  --color-cc-warning: #B8860B;
+  --color-cc-alert: #8B2020;
+  --color-cc-border: rgba(0, 0, 0, 0.08);
+}
+
+body {
+  margin: 0;
+  background: var(--color-cc-bg);
+  color: var(--color-cc-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+  }
+
+  .print-page {
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+}
