@@ -53,14 +53,18 @@ content without touching component logic.
 - Total tiers: 90–108 Tier 1, 72–89 Tier 2, 54–71 Tier 3, 0–53 Tier 4
 - Weakest 3 categories (by score, ascending) are surfaced on the results screen
 
-## Build
+## Build & Deploy
 
 ```bash
 npm run build
 ```
 
-Outputs a static bundle to `/dist`. See [EMBED.md](EMBED.md) for WordPress/Elementor embed
-instructions.
+Outputs a static bundle to `/dist`.
+
+**Live at https://scorecard333.netlify.app/** — deployed via Netlify, auto-building from
+[github.com/jwhitepuerto1/scorecard](https://github.com/jwhitepuerto1/scorecard) on every push to
+`main`. `VITE_MAUTIC_URL` and `VITE_MAUTIC_FORM_ID` are set as Netlify environment variables (not
+committed to the repo). See [EMBED.md](EMBED.md) for WordPress/Elementor iframe instructions.
 
 ## QA
 

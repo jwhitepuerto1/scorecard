@@ -1,14 +1,26 @@
 # Embedding on capitalcontext.online (WordPress / Elementor)
 
+## Current deployment
+
+Live at **https://scorecard333.netlify.app/**, deployed via Netlify's git-based auto-deploy from
+[github.com/jwhitepuerto1/scorecard](https://github.com/jwhitepuerto1/scorecard) (branch `main`).
+Every `git push` to `main` triggers a fresh build and redeploy — no manual upload needed.
+
+Environment variables (`VITE_MAUTIC_URL`, `VITE_MAUTIC_FORM_ID`) are set in the Netlify project
+under **Site settings → Environment variables**. Since Vite bakes these into the bundle at build
+time, changing them requires a **"Clear cache and deploy site"** to take effect, not just a
+redeploy.
+
+If you add a custom domain (e.g. `scorecard.capitalcontext.online`) under **Domain management** in
+Netlify, use that URL below instead of the `.netlify.app` one.
+
 ## Option A — iframe embed (recommended)
 
-1. Build the app: `npm run build`
-2. Upload the contents of `/dist` to a subpath on the server, e.g. `/scorecard-app/`
-3. Add an Elementor **HTML widget** (or a WordPress block) with:
+Add an Elementor **HTML widget** (or a WordPress block) with:
 
 ```html
 <iframe
-  src="https://capitalcontext.online/scorecard-app/"
+  src="https://scorecard333.netlify.app/"
   width="100%"
   height="900px"
   frameborder="0"
@@ -20,7 +32,15 @@ Because the results screen height varies with score content, consider adding a s
 `postMessage`-based auto-resize script if the fixed height causes scroll-in-scroll on longer
 results pages. Not included by default per spec (no backend, no extra dependencies).
 
-## Option B — Direct embed in an Elementor HTML widget
+## Option B — Self-hosted on capitalcontext.online instead of Netlify
+
+If you'd rather serve it from the same host as the main site instead of Netlify:
+
+1. Build the app: `npm run build`
+2. Upload the contents of `/dist` to a subpath on the server, e.g. `/scorecard-app/`
+3. Use that path as the iframe `src` instead
+
+## Option C — Direct embed in an Elementor HTML widget (not recommended)
 
 Paste the built `dist/index.html` content directly into an Elementor HTML widget. This requires:
 
