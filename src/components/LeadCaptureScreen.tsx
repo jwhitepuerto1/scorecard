@@ -6,6 +6,7 @@ import type {
   RoleOption,
   TargetRaiseAmountOption,
 } from '../types/scorecard.types';
+import type { PrefilledIdentity } from '../hooks/useLeadIdentity';
 
 const ROLE_OPTIONS: RoleOption[] = [
   'Sponsor',
@@ -58,10 +59,15 @@ const EMPTY_FORM: LeadCaptureData = {
 interface LeadCaptureScreenProps {
   onSubmit: (data: LeadCaptureData) => void;
   onSkip: () => void;
+  prefilledIdentity?: PrefilledIdentity | null;
 }
 
-export function LeadCaptureScreen({ onSubmit, onSkip }: LeadCaptureScreenProps) {
-  const [form, setForm] = useState<LeadCaptureData>(EMPTY_FORM);
+export function LeadCaptureScreen({ onSubmit, onSkip, prefilledIdentity }: LeadCaptureScreenProps) {
+  const [form, setForm] = useState<LeadCaptureData>(() =>
+    prefilledIdentity
+      ? { ...EMPTY_FORM, firstName: prefilledIdentity.firstName, lastName: prefilledIdentity.lastName, email: prefilledIdentity.email }
+      : EMPTY_FORM
+  );
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   function update<K extends keyof LeadCaptureData>(key: K, value: LeadCaptureData[K]) {
@@ -70,10 +76,12 @@ export function LeadCaptureScreen({ onSubmit, onSkip }: LeadCaptureScreenProps) 
 
   function validate(): boolean {
     const next: Record<string, string> = {};
-    if (!form.firstName.trim()) next.firstName = 'First name is required.';
-    if (!form.lastName.trim()) next.lastName = 'Last name is required.';
-    if (!form.email.trim()) next.email = 'Email is required.';
-    else if (!/^\S+@\S+\.\S+$/.test(form.email)) next.email = 'Enter a valid email address.';
+    if (!prefilledIdentity) {
+      if (!form.firstName.trim()) next.firstName = 'First name is required.';
+      if (!form.lastName.trim()) next.lastName = 'Last name is required.';
+      if (!form.email.trim()) next.email = 'Email is required.';
+      else if (!/^\S+@\S+\.\S+$/.test(form.email)) next.email = 'Enter a valid email address.';
+    }
     if (!form.role) next.role = 'Please select a role.';
     if (!form.raiseTiming) next.raiseTiming = 'Please select raise timing.';
     setErrors(next);
@@ -92,8 +100,9 @@ export function LeadCaptureScreen({ onSubmit, onSkip }: LeadCaptureScreenProps) 
         Get Your Full Scorecard Report
       </h2>
       <p className="mt-3 text-[15px] leading-relaxed text-cc-charcoal">
-        Enter your details below to receive your complete scorecard results, category breakdown,
-        and recommended next steps. You may also view a summary without submitting.
+        {prefilledIdentity
+          ? 'A few quick questions to receive your complete scorecard results, category breakdown, and recommended next steps. You may also view a summary without submitting.'
+          : 'Enter your details below to receive your complete scorecard results, category breakdown, and recommended next steps. You may also view a summary without submitting.'}
       </p>
 
       <form onSubmit={handleSubmit} className="mt-8 space-y-5" noValidate>
@@ -108,43 +117,51 @@ export function LeadCaptureScreen({ onSubmit, onSkip }: LeadCaptureScreenProps) 
           autoComplete="off"
         />
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          <Field label="First Name" required error={errors.firstName}>
-            <input
-              type="text"
-              value={form.firstName}
-              onChange={(e) => update('firstName', e.target.value)}
-              className={inputClass(!!errors.firstName)}
-            />
-          </Field>
+        {prefilledIdentity ? (
+          <div className="rounded-md border border-cc-border bg-cc-navy/[0.03] px-4 py-3 text-sm text-cc-charcoal">
+            Continuing as <span className="font-medium text-cc-navy">{prefilledIdentity.firstName} {prefilledIdentity.lastName}</span> ({prefilledIdentity.email})
+          </div>
+        ) : (
+          <>
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <Field label="First Name" required error={errors.firstName}>
+                <input
+                  type="text"
+                  value={form.firstName}
+                  onChange={(e) => update('firstName', e.target.value)}
+                  className={inputClass(!!errors.firstName)}
+                />
+              </Field>
 
-          <Field label="Last Name" required error={errors.lastName}>
-            <input
-              type="text"
-              value={form.lastName}
-              onChange={(e) => update('lastName', e.target.value)}
-              className={inputClass(!!errors.lastName)}
-            />
-          </Field>
-        </div>
+              <Field label="Last Name" required error={errors.lastName}>
+                <input
+                  type="text"
+                  value={form.lastName}
+                  onChange={(e) => update('lastName', e.target.value)}
+                  className={inputClass(!!errors.lastName)}
+                />
+              </Field>
+            </div>
 
-        <Field label="Email" required error={errors.email}>
-          <input
-            type="email"
-            value={form.email}
-            onChange={(e) => update('email', e.target.value)}
-            className={inputClass(!!errors.email)}
-          />
-        </Field>
+            <Field label="Email" required error={errors.email}>
+              <input
+                type="email"
+                value={form.email}
+                onChange={(e) => update('email', e.target.value)}
+                className={inputClass(!!errors.email)}
+              />
+            </Field>
 
-        <Field label="Company">
-          <input
-            type="text"
-            value={form.company}
-            onChange={(e) => update('company', e.target.value)}
-            className={inputClass(false)}
-          />
-        </Field>
+            <Field label="Company">
+              <input
+                type="text"
+                value={form.company}
+                onChange={(e) => update('company', e.target.value)}
+                className={inputClass(false)}
+              />
+            </Field>
+          </>
+        )}
 
         <Field label="Role" required error={errors.role}>
           <select

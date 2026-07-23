@@ -6,6 +6,7 @@ import { ResultsScreen } from './components/ResultsScreen';
 import { useScorecard } from './hooks/useScorecard';
 import { useMautic } from './hooks/useMautic';
 import { useUTM } from './hooks/useUTM';
+import { useLeadIdentity } from './hooks/useLeadIdentity';
 import type { LeadCaptureData, ScreenName } from './types/scorecard.types';
 
 export default function App() {
@@ -14,6 +15,7 @@ export default function App() {
   const scorecard = useScorecard();
   const mautic = useMautic();
   const utm = useUTM();
+  const prefilledIdentity = useLeadIdentity();
 
   const result = scorecard.getResult();
 
@@ -66,6 +68,7 @@ export default function App() {
             setSubmitted(false);
             setScreen('results');
           }}
+          prefilledIdentity={prefilledIdentity}
         />
       )}
 
